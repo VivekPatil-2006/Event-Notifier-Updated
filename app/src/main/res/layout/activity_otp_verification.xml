@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".OtpVerificationActivity"
+    android:orientation="vertical"
+    android:background="@color/verylightcream"
+    android:padding="5dp">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:ignore="UselessParent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sign Up "
+                android:gravity="center"
+                android:layout_marginTop="20dp"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:textColor="@color/darkbrownish"/>
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardCornerRadius="10dp"
+                android:outlineSpotShadowColor="@color/darkbrownish"
+                app:cardElevation="30dp"
+                app:cardUseCompatPadding="true"
+                app:cardBackgroundColor="@color/verylightcream">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+                    <TextView
+                        android:id="@+id/txtSendingOtp"
+                        android:layout_marginTop="10dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="left"
+                        android:text="We are generating OTP for your mobile number"
+                        android:gravity="left"
+                        android:padding="10dp"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/darkbrownish"/>
+                    <TextView
+                        android:id="@+id/txtPhoneNum"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="+91 00000000000"
+                        android:letterSpacing="0.1"
+                        android:padding="5dp"
+                        android:textSize="19sp"
+                        android:textStyle="italic"
+                        android:textColor="#E53935"/>
+
+                    <!-- OTP Display for Demo (Visible in debug mode) -->
+                    <LinearLayout
+                        android:id="@+id/debugOtpContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:gravity="center"
+                        android:layout_marginTop="10dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="DEBUG OTP: "
+                            android:textStyle="bold"
+                            android:textSize="16sp"/>
+                        <TextView
+                            android:id="@+id/txtDebugOtp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="123456"
+                            android:textStyle="bold"
+                            android:textSize="20sp"
+                            android:textColor="@color/green"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:id="@+id/llyoutOtp"
+                        android:visibility="visible">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="left"
+                            android:text="Enter your OTP"
+                            android:gravity="left"
+                            android:padding="10dp"
+                            android:textSize="19sp"
+                            android:textColor="@color/darkbrownish"/>
+
+                        <EditText
+                            android:id="@+id/edt_otp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:hint="000000"
+                            android:maxLength="6"
+                            android:layout_gravity="center"
+                            android:letterSpacing="1"
+                            android:inputType="number"
+                            android:textSize="22sp"
+                            android:layout_margin="5dp"
+                            android:textStyle="bold"/>
+
+                        <Button
+                            android:id="@+id/btnVerify"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_gravity="center"
+                            android:text="Verify"
+                            android:textSize="20sp"
+                            android:textStyle="italic"
+                            android:backgroundTint="@color/green"
+                            android:textColor="@color/white"/>
+                        <Button
+                            android:id="@+id/btnSendAgainOtp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_gravity="center"
+                            android:text="Generate New OTP"
+                            android:textSize="20sp"
+                            android:textStyle="italic"
+                            android:backgroundTint="@color/blue"
+                            android:textColor="@color/white"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+            <ProgressBar
+                android:id="@+id/progress_bar_signup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminateTint="@color/darkbrownish"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
